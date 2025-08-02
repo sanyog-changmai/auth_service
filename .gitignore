@@ -1,0 +1,70 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django-specific
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+media/
+staticfiles/
+.env
+.env.*
+.envrc
+.vscode/
+*.sqlite3
+
+# Ignore Django migrations
+**/migrations/
+!*/migrations/__init__.py
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Environment
+.env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# VSCode and PyCharm
+.vscode/
+.idea/
+
+# Coverage reports
+htmlcov/
+.coverage
+.tox/
+coverage.xml
+nosetests.xml
+test-results.xml
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# pyre
+.pyre/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Pre-commit
+.pre-commit-config.yaml
+.pre-commit-hooks.yaml
+
+# Jupyter Notebooks (if using)
+.ipynb_checkpoints/
+
+# Sonar
+.sonar/
+.scannerwork/
