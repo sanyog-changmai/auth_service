@@ -1,33 +1,28 @@
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
+from rest_framework.validators import UniqueValidator
 
 from accounts.models import User
 
 
 class UserEmailSignupSerializer(serializers.ModelSerializer):
+
+    email = serializers.EmailField(
+        required=False,
+        validators=[
+            UniqueValidator(
+                queryset=User.objects.all(),
+                message="User with email: {value} already exists"
+            )
+        ]
+    )
     password = serializers.CharField(write_only=True, min_length=8)
     password_confirm = serializers.CharField(write_only=True)
 
     class Meta:
         model = User
         fields = ("email", "password", "password_confirm")
-
-    def validate_email(self, email):
-        """
-        Validate email uniqueness
-        """
-
-        if not email:
-            raise serializers.ValidationError("Email is required.")
-
-        email = email.lower().strip()
-        existing_email_user = User.objects.filter(email=email).exists()
-        if existing_email_user:
-            raise serializers.ValidationError(
-                "User with email: {} already exists".format(email)
-            )
-        return email
 
     def validate_password(self, password):
         """
@@ -47,8 +42,14 @@ class UserEmailSignupSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         """
-        Validate password confirmation
+        Validate email and password confirmation
         """
+
+        email = attrs.get("email")
+        if not email:
+            raise serializers.ValidationError(
+                {"email": "Email is required."}
+            )
 
         password = attrs.get("password")
         password_confirm = attrs.get("password_confirm")
@@ -70,3 +71,33 @@ class UserEmailSignupSerializer(serializers.ModelSerializer):
             email=validated_data["email"], password=validated_data["password"]
         )
         return user
+
+
+class UserPhoneSignupSerializer(serializers.ModelSerializer):
+
+    phone = serializers.CharField(
+        required=False,
+        validators=[
+            UniqueValidator(
+                queryset=User.objects.all(),
+                message="User with phone: {value} already exists"
+            )
+        ]
+    )
+
+    class Meta:
+        model = User
+        fields = ("phone",)
+
+    def validate(self, attrs):
+        """
+        Validate phone
+        """
+
+        email = attrs.get("phone")
+        if not email:
+            raise serializers.ValidationError(
+                {"phone": "Phone is required."}
+            )
+
+        return attrs

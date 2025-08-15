@@ -4,6 +4,7 @@ from django.contrib.auth.models import (
     PermissionsMixin,
 )
 from django.db import models
+from django.db.models import Q, CheckConstraint
 
 
 class UserManager(BaseUserManager):
@@ -60,12 +61,17 @@ class User(AbstractBaseUser, PermissionsMixin):
     last_login = models.DateTimeField(null=True, blank=True)
 
     USERNAME_FIELD = "email"  # You can override auth behavior if using phone login too
-    REQUIRED_FIELDS = [
-        "email",
-        "password",
-    ]  # required only when using `createsuperuser`
+    REQUIRED_FIELDS = []  # required only when using `createsuperuser`
 
     objects = UserManager()
+
+    class Meta:
+        constraints = [
+            CheckConstraint(
+                check=Q(email__isnull=False) | Q(phone__isnull=False),
+                name='email_or_phone_required'
+            )
+        ]
 
     def __str__(self):
         return self.email or self.phone

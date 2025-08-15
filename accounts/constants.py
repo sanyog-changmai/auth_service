@@ -1,0 +1,2 @@
+DEFAULT_OTP_LENGTH = 4
+FIX_SERIALIZER_ERROR_MESSAGE = "Please fix following errors"

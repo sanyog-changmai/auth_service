@@ -119,6 +119,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "auth_service.common.exceptions.custom_exception.custom_exception_handler"
+}
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
@@ -143,3 +147,7 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.User"
+
+TEXTBEE_BASE_URL = config("TEXTBEE_BASE_URL", default=None)
+TEXTBEE_API_KEY = config("TEXTBEE_API_KEY", default=None)
+TEXTBEE_DEVICE_ID = config("TEXTBEE_DEVICE_ID", default=None)
